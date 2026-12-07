@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+rezultats.xlsx
+pasutijumi.xlsx
+parbaude/
+
+skeni/*
