@@ -1,0 +1,54 @@
+SKENU LASĪTĀJS -> EXCEL
+=======================
+
+Nolasa skenētās pasūtījumu lapas (PDF vai JPG/PNG) un izveido Excel failu ar:
+  Kods | Vieta (ar roku rakstītais) | Daudzums | Mērv. | Labotais daudzums |
+  Nosaukums | Piezīmes | Pārbaudīt | Rokraksts (attēls) | Fails | Lapa | Pasūtījums
+
+* Vietas numuriem ar 2 daļām priekšā tiek pielikts "1-"  (13-3 -> 1-13-3).
+* Figūriekavas, bultas (>) un svītras tiek ņemtas vērā: numurs tiek
+  piešķirts visām rindām, uz kurām iekava norāda.
+* Darbojas pilnībā lokāli, bez interneta un bez Claude.
+
+UZSTĀDĪŠANA (vienreiz)
+----------------------
+1. Uzstādi Python 3.10–3.13 no https://www.python.org
+   (Windows: uzstādot atzīmē "Add Python to PATH").
+2. Windows: dubultklikšķis uz  uzstadit.bat
+   Mac/Linux:  python3 -m pip install -r requirements.txt
+
+LIETOŠANA
+---------
+Windows:
+  1. Ieliec skenus (PDF/JPG/PNG) mapē  skeni
+  2. Dubultklikšķis uz  palaist.bat
+  3. Rezultāts:  rezultats.xlsx   (+ mapē "parbaude" iezīmēti attēli)
+
+Komandrindā (jebkura OS):
+  python forch_scan.py skeni -o rezultats.xlsx
+  python forch_scan.py fails1.pdf fails2.pdf -o rezultats.xlsx
+  python forch_scan.py skeni -o rez.xlsx --debug parbaude    (pārbaudes attēli)
+  python forch_scan.py skeni -o rez.xlsx --bez-attēliem      (mazāks Excel)
+
+PĀRBAUDE
+--------
+* Dzeltenās rindas Excel failā ir jāpārbauda; kolonnā "Pārbaudīt" ir iemesls:
+    kods? / kods nav nolasīts   - drukātais kods var būt nolasīts kļūdaini
+    numurs? (ticamība NN%)      - rokraksta cipars nav drošs
+    numurs? (pieņemta svītra)   - starp cipariem trūka svītras, tā pielikta
+    numurs nesalasāms           - neizdevās nolasīt formātā X-X-X
+    vieta? (robeža ...)         - rinda ir uz robežas starp divām iekavām
+    nav numura                  - rindai nav atrasts ar roku rakstīts numurs
+    daudzums labots ar roku     - blakus daudzumam ir ar roku rakstīts skaitlis
+* Kolonnā "Rokraksts" ir izgriezts attēls ar oriģinālo rokrakstu ātrai salīdzināšanai.
+* Ar --debug katrai lapai tiek saglabāts attēls, kur krāsainas līnijas rāda,
+  kuras rindas kuram numuram piešķirtas.
+
+PRASĪBAS SKENIEM
+----------------
+* Krāsains skens (zilā pildspalva tiek atpazīta pēc krāsas), ieteicams 300 dpi.
+* Ar roku jāraksta ar zilu pildspalvu; marķieris (gaiši zils) netraucē.
+* Viena lapa aizņem ~8–10 sekundes.
+
+Piezīme: nosaukumos garumzīmes var pazust (piem. "paplaksne"), jo OCR modelis
+ir angļu/ķīniešu; kodi, daudzumi un vietas tas neietekmē.
