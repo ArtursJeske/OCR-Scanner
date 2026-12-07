@@ -1,5 +1,18 @@
-rapidocr_onnxruntime>=1.2
-pymupdf>=1.23
-opencv-python>=4.8,<5
-openpyxl>=3.1
+# Uzstādīšana:  python -m pip install -r requirements.txt
+
+# OCR (drukātā teksta atpazīšana)
+rapidocr_onnxruntime>=1.2,<2
+onnxruntime>=1.16
+
+# PDF lasīšana
+pymupdf>=1.24
+
+# Attēlu apstrāde.
+# OpenCV 5 vairs nav cv2.HOGDescriptor (vajadzīgs digits_common.py), tāpēc <5.
+# >=4.10, jo vecākas versijas nestrādā ar numpy 2.
+opencv-python>=4.10,<5
 numpy>=1.24
+
+# Excel fails; Pillow vajadzīgs, lai Excel ievietotu rokraksta attēlus
+openpyxl>=3.1
+Pillow>=9
