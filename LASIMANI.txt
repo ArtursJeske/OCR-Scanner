@@ -34,12 +34,21 @@ PĀRBAUDE
 --------
 * Dzeltenās rindas Excel failā ir jāpārbauda; kolonnā "Pārbaudīt" ir iemesls:
     kods? / kods nav nolasīts   - drukātais kods var būt nolasīts kļūdaini
+    kods? (divi lasījumi ...)   - divi neatkarīgi lasījumi atšķīrās
+    kods? (aizsedz nosaukums)   - garam kodam beigas aizdrukā nosaukums
+    daudzums? / mērvienība?     - drukātais daudzums vai mērvienība nav droša
     numurs? (ticamība NN%)      - rokraksta cipars nav drošs
     numurs? (pieņemta svītra)   - starp cipariem trūka svītras, tā pielikta
     numurs nesalasāms           - neizdevās nolasīt formātā X-X-X
+    numurs? (pieskaras ...)     - numurs saplūdis ar iekavu, var trūkt "1" priekšā
+    numurs? (svītrojums)        - numurā ir kaut kas aizkrāsots
     vieta? (robeža ...)         - rinda ir uz robežas starp divām iekavām
     nav numura                  - rindai nav atrasts ar roku rakstīts numurs
     daudzums labots ar roku     - blakus daudzumam ir ar roku rakstīts skaitlis
+    daudzums pārsvītrots / svītriņa / pieraksts - pie daudzuma ir pildspalvas atzīme
+* Ja rezultats.xlsx ir atvērts Excel, rezultātu saglabā kā rezultats_2.xlsx.
+* Iespējamie vietu numuri ir uzrakstīti handwriting.py rindā PLAUKTI:
+  1. plaukts: 1-18 / 0-4,  2. plaukts: 1-12 / 0-4. Ja noliktava mainās, izlabo tur.
 * Kolonnā "Rokraksts" ir izgriezts attēls ar oriģinālo rokrakstu ātrai salīdzināšanai.
 * Ar --debug katrai lapai tiek saglabāts attēls, kur krāsainas līnijas rāda,
   kuras rindas kuram numuram piešķirtas.
